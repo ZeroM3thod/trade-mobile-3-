@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-olive-bg: #2E3725;
+  --color-olive-dark: #1C2014;
+  --color-olive-card: #3A442F;
+  --color-olive-card2: #3C462F;
+  --color-volt: #C9F53A;
+  --color-volt-bright: #D7F745;
+  --color-cream: #EDF1E6;
+  --color-text-primary: #F1F4EB;
+  --color-text-muted: #9AA48D;
+  --color-text-dim: #6E7860;
+  --color-text-dark: #232B18;
+  --color-red-loss: #E55858;
+
+  /* Semantic tokens (shadcn-style) mapped onto the olive palette —
+     required by the beUI motion components. */
+  --color-background: #2E3725;
+  --color-foreground: #F1F4EB;
+  --color-card: #3A442F;
+  --color-card-foreground: #F1F4EB;
+  --color-popover: #3C462F;
+  --color-popover-foreground: #F1F4EB;
+  --color-primary: #C9F53A;
+  --color-primary-foreground: #232B18;
+  --color-secondary: #3C462F;
+  --color-secondary-foreground: #F1F4EB;
+  --color-muted: #3A442F;
+  --color-muted-foreground: #9AA48D;
+  --color-accent: #3C462F;
+  --color-accent-foreground: #F1F4EB;
+  --color-destructive: #E55858;
+  --color-destructive-foreground: #F1F4EB;
+  --color-border: #46513C;
+  --color-input: #46513C;
+  --color-ring: #C9F53A;
+
+  --font-sans: "Inter", "SF Pro Display", system-ui, -apple-system, sans-serif;
+}
+
+/* Per-language font stacks: Latin glyphs stay Inter, the active script falls
+ * through to its Noto Sans face so Bangla/Hindi/Arabic/Urdu never render as
+ * broken boxes or fallback serif. */
+html[lang="bn"] { --font-sans: "Inter", "Noto Sans Bengali", "SF Pro Display", system-ui, sans-serif; }
+html[lang="hi"] { --font-sans: "Inter", "Noto Sans Devanagari", "SF Pro Display", system-ui, sans-serif; }
+html[lang="ar"] { --font-sans: "Inter", "Noto Sans Arabic", "SF Pro Display", system-ui, sans-serif; }
+html[lang="ur"] { --font-sans: "Inter", "Noto Sans Arabic", "SF Pro Display", system-ui, sans-serif; }
+
+/* Right-to-left languages (Arabic, Urdu): flex layouts mirror automatically;
+ * keep numerals and money read left-to-right so amounts never scramble. */
+html[dir="rtl"] .tabular-nums,
+html[dir="rtl"] .num-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    box-sizing: border-box;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #2E3725;
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+  }
+}
+
+@layer utilities {
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+/* Candlestick chart keeps the app palette: volt green up candles, red-loss
+ * down candles (overrides the component's default emerald/rose). The wrapper
+ * carries .candle-volt; classes target the plot's <g> elements. */
+.candle-volt .fill-emerald-500 { fill: #C9F53A; }
+.candle-volt .stroke-emerald-500 { stroke: #C9F53A; }
+.candle-volt .fill-rose-500 { fill: #E55858; }
+.candle-volt .stroke-rose-500 { stroke: #E55858; }
+.candle-volt .text-emerald-600 { color: #C9F53A; }
+.candle-volt .dark\:text-emerald-400 { color: #C9F53A; }
+.candle-volt .text-rose-600 { color: #E55858; }
+.candle-volt .dark\:text-rose-400 { color: #E55858; }

@@ -1,0 +1,1179 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+app/
+  assets/
+    page.tsx
+  stock/
+    page.tsx
+  globals.css
+  layout.tsx
+  page.tsx
+components/
+  Charts.tsx
+  PhoneShell.tsx
+download/
+  README.md
+scripts/
+  design-analysis.json
+  shoot.cjs
+upload/
+  ecfd2e0362ea9daddeb2dbdeef6493e1.jpg
+.gitignore
+AGENTS.md
+next-env.d.ts
+next.config.mjs
+package.json
+postcss.config.mjs
+tsconfig.json
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="app/assets/page.tsx">
+"use client";
+
+import { PhoneFrame, StatusBar, HomeIndicator, BottomNav } from "@/components/PhoneShell";
+import { Sparkline } from "@/components/Charts";
+
+export default function AssetsPage() {
+  return (
+    <PhoneFrame>
+      <div className="absolute inset-0 flex flex-col bg-olive-bg overflow-hidden">
+        <StatusBar />
+
+        {/* Header: back / search / wallet */}
+        <div className="flex items-center justify-between px-7 pt-3">
+          <a href="/" className="w-10 h-10 rounded-full bg-cream flex items-center justify-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#232B18" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+          </a>
+          <div className="flex gap-2.5">
+            <button className="w-10 h-10 rounded-full bg-cream flex items-center justify-center">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#232B18" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M21 21l-4.3-4.3"/>
+              </svg>
+            </button>
+            <button className="w-10 h-10 rounded-full bg-cream flex items-center justify-center">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#232B18" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="6" width="18" height="13" rx="2"/>
+                <path d="M3 10h18M8 15h2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        {/* Balance block */}
+        <div className="px-7 pt-4 flex items-start justify-between">
+          <div>
+            <div className="flex items-center gap-2 mb-1">
+              <div className="w-6 h-6 rounded-full bg-cream/15 flex items-center justify-center">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="9" fill="#C9F53A" opacity="0.25"/>
+                  <circle cx="12" cy="12" r="6" fill="none" stroke="#C9F53A" strokeWidth="2"/>
+                  <path d="M12 8v8M9.5 10h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4" stroke="#232B18" strokeWidth="1.4" fill="none" strokeLinecap="round"/>
+                </svg>
+              </div>
+              <span className="text-[12px] text-text-muted font-medium">Portfolio Balance</span>
+            </div>
+            <div className="text-[36px] leading-none font-bold text-text-primary tabular-nums tracking-tight">
+              $18,908.00
+            </div>
+          </div>
+          {/* November dropdown */}
+          <button className="bg-volt text-text-dark rounded-full pl-3 pr-2 py-1.5 flex items-center gap-1.5 text-[12px] font-semibold mt-2">
+            November
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </button>
+        </div>
+
+        {/* Action panel */}
+        <div className="px-5 mt-5">
+          <div className="bg-olive-card2 rounded-[18px] py-4 flex items-center">
+            <ActionButton
+              label="Buy / Sell"
+              icon={
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F1F4EB" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M8 12h8M12 8v8"/>
+                </svg>
+              }
+            />
+            <Divider />
+            <ActionButton
+              label="Transfers"
+              icon={
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F1F4EB" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 19V5M5 12l7-7 7 7"/>
+                </svg>
+              }
+            />
+            <Divider />
+            <ActionButton
+              label="Exchange"
+              icon={
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F1F4EB" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M16 3l4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/>
+                </svg>
+              }
+            />
+          </div>
+        </div>
+
+        {/* Your Assets header */}
+        <div className="px-7 mt-5 flex items-center justify-between">
+          <h2 className="text-[18px] font-bold text-text-primary">Your Assets</h2>
+          <button className="text-[12px] text-text-muted font-medium">View all</button>
+        </div>
+
+        {/* Asset cards */}
+        <div className="px-5 mt-3 flex flex-col gap-3 overflow-y-auto no-scrollbar pb-24">
+          {/* AAPL — volt green card */}
+          <AssetCard
+            variant="volt"
+            ticker="AAPL"
+            shares="0.6789 shares"
+            change="+4,56%"
+            period="Per year"
+            value="$149.66"
+            profit="$66.20"
+            logo={
+              <div className="w-9 h-9 rounded-full bg-text-dark flex items-center justify-center">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff">
+                  <path d="M17.05 12.04c-.03 3.07 2.5 4.27 2.52 4.28-.02.07-.4 1.37-1.32 2.71-.8 1.16-1.62 2.32-2.93 2.34-1.28.02-1.69-.75-3.15-.75-1.46 0-1.92.73-3.13.77-1.26.05-2.22-1.24-3.03-2.4-1.65-2.39-2.91-6.76-1.22-9.71.84-1.46 2.35-2.38 3.98-2.4 1.24-.02 2.41.83 3.16.83.75 0 2.17-1.03 3.65-.88.62.03 2.37.25 3.49 1.89-.09.06-2.08 1.22-2.06 3.62M14.63 7.6c.68-.83 1.14-1.97 1.01-3.12-.98.04-2.18.66-2.89 1.48-.63.73-1.19 1.9-1.04 3.02 1.1.08 2.23-.56 2.92-1.38"/>
+                </svg>
+              </div>
+            }
+          />
+
+          {/* SBUX — cream card */}
+          <AssetCard
+            variant="cream"
+            ticker="SBUX"
+            shares="0.4567 shares"
+            change="+8.88%"
+            period="Per year"
+            value="$562.00"
+            profit="$88.80"
+            logo={
+              <div className="w-9 h-9 rounded-full bg-[#00704A] flex items-center justify-center">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff">
+                  <circle cx="12" cy="12" r="10" opacity="0.9"/>
+                  <path d="M12 6c-2 0-3.5 1.5-3.5 3.5 0 1 .4 1.8 1 2.3-1 .5-1.7 1.4-1.7 2.5 0 1.6 1.5 3 3.5 3" stroke="#00704A" strokeWidth="1.4" fill="none"/>
+                </svg>
+              </div>
+            }
+          />
+        </div>
+
+        <BottomNav active={2} />
+        <HomeIndicator />
+      </div>
+    </PhoneFrame>
+  );
+}
+
+function Divider() {
+  return <div className="w-px h-8 bg-cream/10" />;
+}
+
+function ActionButton({ label, icon }: { label: string; icon: React.ReactNode }) {
+  return (
+    <button className="flex-1 flex flex-col items-center gap-1.5">
+      <div className="w-9 h-9 rounded-full bg-cream/8 border border-cream/10 flex items-center justify-center">
+        {icon}
+      </div>
+      <span className="text-[11px] font-medium text-text-primary">{label}</span>
+    </button>
+  );
+}
+
+function AssetCard({
+  variant,
+  ticker,
+  shares,
+  change,
+  period,
+  value,
+  profit,
+  logo,
+}: {
+  variant: "volt" | "cream";
+  ticker: string;
+  shares: string;
+  change: string;
+  period: string;
+  value: string;
+  profit: string;
+  logo: React.ReactNode;
+}) {
+  const cardBg = variant === "volt" ? "bg-volt" : "bg-cream";
+  const textMain = variant === "volt" ? "text-text-dark" : "text-text-dark";
+  const textSub = variant === "volt" ? "text-text-dark/70" : "text-text-dark/70";
+  const labelColor = variant === "volt" ? "text-text-dark/60" : "text-text-dark/60";
+  const sparkVariant = variant === "volt" ? "dark" : "light";
+
+  return (
+    <div className={`${cardBg} rounded-[18px] p-4`}>
+      {/* header row */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2.5">
+          {logo}
+          <div className="leading-tight">
+            <div className="text-[15px] font-bold text-text-dark">{ticker}</div>
+            <div className="text-[11px] text-text-dark/70 tabular-nums">{shares}</div>
+          </div>
+        </div>
+        <div className="text-right">
+          <div className="text-[15px] font-bold text-text-dark tabular-nums">{change}</div>
+          <div className="text-[10px] text-text-dark/60">{period}</div>
+        </div>
+      </div>
+
+      {/* divider */}
+      <div className="h-px bg-text-dark/10 my-3" />
+
+      {/* value / profit row */}
+      <div className="flex items-center justify-between">
+        <div>
+          <div className={`text-[10px] ${labelColor}`}>Portfolio value</div>
+          <div className="text-[16px] font-bold text-text-dark tabular-nums">{value}</div>
+        </div>
+        <div className="text-right">
+          <div className={`text-[10px] ${labelColor}`}>Profits</div>
+          <div className="text-[16px] font-bold text-text-dark tabular-nums">{profit}</div>
+        </div>
+      </div>
+
+      {/* mini sparkline */}
+      <div className="mt-3">
+        <Sparkline variant={sparkVariant} className="w-full h-8" />
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="app/stock/page.tsx">
+"use client";
+
+import { PhoneFrame, StatusBar, HomeIndicator } from "@/components/PhoneShell";
+import { LineChart } from "@/components/Charts";
+
+export default function StockDetailPage() {
+  return (
+    <PhoneFrame>
+      <div className="absolute inset-0 flex flex-col bg-olive-bg overflow-hidden">
+        <StatusBar />
+
+        {/* Header: back / bookmark / share */}
+        <div className="flex items-center justify-between px-7 pt-3">
+          <a href="/" className="w-10 h-10 rounded-full bg-cream flex items-center justify-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#232B18" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+          </a>
+          <div className="flex gap-2.5">
+            <button className="w-10 h-10 rounded-full bg-cream flex items-center justify-center">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#232B18" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+              </svg>
+            </button>
+            <button className="w-10 h-10 rounded-full bg-cream flex items-center justify-center">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#232B18" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+                <path d="M16 6l-4-4-4 4M12 2v13"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        {/* Stock header */}
+        <div className="px-7 pt-4 flex items-start justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-11 h-11 rounded-full bg-cream flex items-center justify-center">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="#232B18">
+                <path d="M14.5 3.5c1 0 2 .3 2.8 1 .6.5 1 1.3 1 2.1v2.2c0 .8.3 1.4.8 1.9.4.4.6.9.6 1.5v6.5c0 1.2-1 2.2-2.2 2.2H6.5c-1.2 0-2.2-1-2.2-2.2v-12c0-1.4 1.1-2.5 2.5-2.5h7.7zm-2.6 13.2c1.4 0 2.6-.4 3.5-1.1.3-.3.5-.6.5-1 0-.2-.1-.3-.3-.3-.1 0-.3.1-.4.2-.2.2-.4.3-.6.4-.7.5-1.7.7-2.7.6-1.1-.1-1.9-.7-2.4-1.6 0-.1-.1-.2-.2-.2s-.3.1-.3.3c0 .3.2.6.4.9.6.9 1.7 1.5 3 1.6h.5zm-1.1-7.3c0 .4.3.7.7.7h2.8c.4 0 .7-.3.7-.7v-.2c0-.3-.2-.6-.5-.7-.4-.1-.8-.2-1.3-.2-.6 0-1.1.1-1.6.2-.3.1-.5.4-.5.7v.2z" />
+              </svg>
+            </div>
+            <div className="leading-tight">
+              <div className="text-[20px] font-bold text-text-primary">Amazon,Inc</div>
+              <div className="text-[12px] text-text-muted">Multinational technology</div>
+            </div>
+          </div>
+          <div className="text-right">
+            <div className="text-[22px] font-bold text-text-primary tabular-nums leading-none">$84,92</div>
+            <div className="inline-flex items-center gap-1 mt-1 text-[11px] tabular-nums">
+              <span className="w-1.5 h-1.5 rounded-full bg-volt" />
+              <span className="text-volt font-semibold">+0.12%</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Line chart */}
+        <div className="mt-3">
+          <LineChart />
+        </div>
+
+        {/* Time-range pills */}
+        <div className="px-7 mt-4 flex gap-2 overflow-x-auto no-scrollbar">
+          {[
+            { l: "24H", active: true },
+            { l: "7D", active: false },
+            { l: "1M", active: false },
+            { l: "3M", active: false },
+            { l: "1Y", active: false },
+            { l: "ALL", active: false },
+          ].map((p) => (
+            <button
+              key={p.l}
+              className={`px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap ${
+                p.active ? "bg-volt text-text-dark" : "bg-olive-card text-text-muted"
+              }`}
+            >
+              {p.l}
+            </button>
+          ))}
+        </div>
+
+        {/* Tab chips */}
+        <div className="px-7 mt-4 flex gap-2 overflow-x-auto no-scrollbar">
+          {[
+            { l: "Overview", active: true },
+            { l: "Statistics", active: false },
+            { l: "History Data", active: false },
+          ].map((t) => (
+            <button
+              key={t.l}
+              className={`px-3.5 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap ${
+                t.active ? "bg-volt text-text-dark" : "bg-cream/90 text-text-dark"
+              }`}
+            >
+              {t.l}
+            </button>
+          ))}
+        </div>
+
+        {/* Data rows */}
+        <div className="px-7 mt-4 rounded-2xl bg-olive-card/60 divide-y divide-cream/5">
+          <DataRow label="Previous Close" value="17.32" />
+          <DataRow label="Open" value="16.80" />
+          <DataRow label="Bid" value="16.61 x 1000" />
+          <DataRow label="Ask" value="16.60 x 800" />
+        </div>
+
+        {/* Buy / Sell buttons */}
+        <div className="px-7 mt-auto pb-8 flex gap-3">
+          <button className="flex-1 bg-volt text-text-dark rounded-2xl py-3.5 flex items-center justify-center gap-2 font-semibold text-[15px] shadow-[0_6px_18px_-4px_rgba(201,245,58,0.4)]">
+            Buy Amzn
+          </button>
+          <button className="flex-1 bg-cream text-text-dark rounded-2xl py-3.5 flex items-center justify-center gap-2 font-semibold text-[15px]">
+            Sell Amzn
+          </button>
+        </div>
+
+        <HomeIndicator />
+      </div>
+    </PhoneFrame>
+  );
+}
+
+function DataRow({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex items-center justify-between py-3 px-1">
+      <span className="text-[13px] text-text-muted">{label}</span>
+      <span className="text-[14px] font-semibold text-text-primary tabular-nums">{value}</span>
+    </div>
+  );
+}
+</file>
+
+<file path="app/globals.css">
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-olive-bg: #2E3725;
+  --color-olive-dark: #1C2014;
+  --color-olive-card: #3A442F;
+  --color-olive-card2: #3C462F;
+  --color-volt: #C9F53A;
+  --color-volt-bright: #D7F745;
+  --color-cream: #EDF1E6;
+  --color-text-primary: #F1F4EB;
+  --color-text-muted: #9AA48D;
+  --color-text-dim: #6E7860;
+  --color-text-dark: #232B18;
+  --color-frame: #1C1A24;
+  --color-red-loss: #E55858;
+  --font-sans: "Inter", "SF Pro Display", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    box-sizing: border-box;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #0d0f0a;
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+  }
+}
+
+@layer utilities {
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+</file>
+
+<file path="app/layout.tsx">
+import "./globals.css";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Stocks — Investment App",
+  description: "A 3-screen stock investment app UI",
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
+</file>
+
+<file path="app/page.tsx">
+"use client";
+
+import { PhoneFrame, StatusBar, HomeIndicator, BottomNav } from "@/components/PhoneShell";
+import { BarChart, Sparkline } from "@/components/Charts";
+
+export default function HomePage() {
+  return (
+    <PhoneFrame>
+      <div className="absolute inset-0 flex flex-col bg-olive-bg overflow-hidden">
+        <StatusBar />
+
+        {/* Header: avatar + bell */}
+        <div className="flex items-center justify-between px-7 pt-3">
+          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#5a6b4a] to-[#2a3a20] ring-2 ring-cream/90 flex items-center justify-center text-cream text-sm font-semibold">
+            JD
+          </div>
+          <button className="w-10 h-10 rounded-full bg-cream flex items-center justify-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#232B18" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+          </button>
+        </div>
+
+        {/* Scrollable content */}
+        <div className="flex-1 overflow-y-auto no-scrollbar pb-28">
+
+        {/* Balance block */}
+        <div className="px-7 pt-5">
+          <div className="flex items-start justify-between">
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                {/* coin icon */}
+                <div className="w-6 h-6 rounded-full bg-cream/15 flex items-center justify-center">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#C9F53A">
+                    <circle cx="12" cy="12" r="9" opacity="0.25"/>
+                    <circle cx="12" cy="12" r="6" fill="none" stroke="#C9F53A" strokeWidth="2"/>
+                    <path d="M12 8v8M9.5 10h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4" stroke="#232B18" strokeWidth="1.4" fill="none" strokeLinecap="round"/>
+                  </svg>
+                </div>
+                <span className="text-[12px] text-text-muted font-medium">Total Balance</span>
+              </div>
+              <div className="text-[36px] leading-none font-bold text-text-primary tabular-nums tracking-tight">
+                $18,908.00
+              </div>
+            </div>
+            {/* activity pulse */}
+            <button className="w-9 h-9 rounded-full bg-olive-card border border-cream/10 flex items-center justify-center mt-1">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9F53A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+              </svg>
+            </button>
+          </div>
+
+          {/* change badge */}
+          <div className="inline-flex items-center gap-1.5 mt-3 bg-olive-card rounded-full pl-2 pr-3 py-1">
+            <span className="w-2 h-2 rounded-full bg-volt" />
+            <span className="text-[12px] font-semibold text-text-primary tabular-nums">4.78%</span>
+            <span className="text-[12px] text-text-muted tabular-nums">(+0.20%)</span>
+            <span className="text-[11px] text-text-muted">vs Last week</span>
+          </div>
+        </div>
+
+        {/* Bar chart */}
+        <div className="mt-4">
+          <BarChart />
+        </div>
+
+        {/* Withdraw / Deposit buttons */}
+        <div className="px-7 mt-5 flex gap-3">
+          <button className="flex-1 bg-volt text-text-dark rounded-2xl py-3.5 flex items-center justify-center gap-2 font-semibold text-[15px] shadow-[0_6px_18px_-4px_rgba(201,245,58,0.4)]">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M8 12l3 3 5-5"/>
+            </svg>
+            Withdraw
+          </button>
+          <button className="flex-1 bg-cream text-text-dark rounded-2xl py-3.5 flex items-center justify-center gap-2 font-semibold text-[15px]">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7v10M8 11l4-4 4 4"/>
+            </svg>
+            Deposit
+          </button>
+        </div>
+
+        {/* Portfolio header */}
+        <div className="px-7 mt-6 flex items-center justify-between">
+          <h2 className="text-[18px] font-bold text-text-primary">Portfolio</h2>
+          <button className="text-[12px] text-text-muted font-medium">View all</button>
+        </div>
+
+        {/* 2x2 card grid */}
+        <div className="px-7 mt-3 grid grid-cols-2 gap-3">
+          {/* Starbucks — light card */}
+          <PortfolioCard
+            variant="cream"
+            ticker="Sbux"
+            name="Starbucks"
+            value="$98,30"
+            change="1.78% (+0.11%)"
+            up
+            logo={
+              <div className="w-7 h-7 rounded-full bg-[#00704A] flex items-center justify-center text-white font-bold text-[11px]">
+                S
+              </div>
+            }
+          />
+          {/* Nike — dark card */}
+          <PortfolioCard
+            variant="dark"
+            ticker="Nke"
+            name="Nike, Inc."
+            value="$103,05"
+            change="-2.90 (-2.74%)"
+            up={false}
+            logo={
+              <div className="w-7 h-7 rounded-full bg-cream flex items-center justify-center">
+                <svg width="18" height="10" viewBox="0 0 18 10" fill="#232B18">
+                  <path d="M0 8c4-1 7-3 10-5 1.5-1 3-2 5-2 .5 0 .8.3.8.7 0 .6-.5 1.3-1.4 2C12.5 6 8 8 0 8z"/>
+                </svg>
+              </div>
+            }
+          />
+          {/* Spotify — dark card */}
+          <PortfolioCard
+            variant="dark"
+            ticker="Spt"
+            name="Spotify, Inc."
+            value="$73,26"
+            change="-1.48 (-1.98%)"
+            up={false}
+            logo={
+              <div className="w-7 h-7 rounded-full bg-[#1DB954] flex items-center justify-center">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff">
+                  <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.62.62 0 0 1-.86.21c-2.35-1.44-5.3-1.76-8.79-.96a.62.62 0 1 1-.28-1.22c3.8-.87 7.1-.5 9.72 1.11.3.18.39.57.21.86zm1.23-2.74a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 1 1-.45-1.49c3.63-1.1 8.15-.56 11.23 1.33.36.22.48.7.26 1.07zm.1-2.85C14.83 8.9 9.4 8.72 6.3 9.65a.93.93 0 1 1-.54-1.79c3.56-1.08 9.56-.87 13.34 1.37a.93.93 0 1 1-.96 1.59z"/>
+                </svg>
+              </div>
+            }
+          />
+          {/* Amazon — volt green card (highlighted) */}
+          <PortfolioCard
+            variant="volt"
+            ticker="Amzn"
+            name="Amazon,Inc"
+            value="$84,92"
+            change="2.88 (+0.12%)"
+            up
+            logo={
+              <div className="w-7 h-7 rounded-full bg-text-dark flex items-center justify-center">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff">
+                  <path d="M14.5 3.5c1 0 2 .3 2.8 1 .6.5 1 1.3 1 2.1v2.2c0 .8.3 1.4.8 1.9.4.4.6.9.6 1.5v6.5c0 1.2-1 2.2-2.2 2.2H6.5c-1.2 0-2.2-1-2.2-2.2v-12c0-1.4 1.1-2.5 2.5-2.5h7.7zm-2.6 13.2c1.4 0 2.6-.4 3.5-1.1.3-.3.5-.6.5-1 0-.2-.1-.3-.3-.3-.1 0-.3.1-.4.2-.2.2-.4.3-.6.4-.7.5-1.7.7-2.7.6-1.1-.1-1.9-.7-2.4-1.6 0-.1-.1-.2-.2-.2s-.3.1-.3.3c0 .3.2.6.4.9.6.9 1.7 1.5 3 1.6h.5zm-1.1-7.3c0 .4.3.7.7.7h2.8c.4 0 .7-.3.7-.7v-.2c0-.3-.2-.6-.5-.7-.4-.1-.8-.2-1.3-.2-.6 0-1.1.1-1.6.2-.3.1-.5.4-.5.7v.2z" />
+                </svg>
+              </div>
+            }
+          />
+        </div>
+
+        </div>
+
+        <BottomNav active={0} />
+        <HomeIndicator />
+      </div>
+    </PhoneFrame>
+  );
+}
+
+function PortfolioCard({
+  variant,
+  ticker,
+  name,
+  value,
+  change,
+  up,
+  logo,
+}: {
+  variant: "cream" | "dark" | "volt";
+  ticker: string;
+  name: string;
+  value: string;
+  change: string;
+  up: boolean;
+  logo: React.ReactNode;
+}) {
+  const cardBg =
+    variant === "cream" ? "bg-cream"
+    : variant === "volt" ? "bg-volt"
+    : "bg-olive-card border border-cream/5";
+  const textMain = variant === "dark" ? "text-text-primary" : "text-text-dark";
+  const textSub = variant === "dark" ? "text-text-muted" : "text-text-dark/70";
+  const badgeBg = variant === "dark" ? "bg-olive-bg/60" : "bg-text-dark/10";
+  const badgeText = variant === "dark" ? (up ? "text-volt" : "text-red-loss") : (up ? "text-[#3a7a00]" : "text-[#a33]");
+  const sparkVariant = variant === "dark" ? "dark" : "light";
+
+  return (
+    <div className={`${cardBg} rounded-[18px] p-3 flex flex-col gap-2`}>
+      <div className="flex items-center gap-2">
+        {logo}
+        <div className="leading-tight">
+          <div className={`text-[12px] font-semibold ${textMain}`}>{ticker}</div>
+          <div className={`text-[10px] ${textSub}`}>{name}</div>
+        </div>
+      </div>
+      <div className={`text-[18px] font-bold tabular-nums ${textMain}`}>{value}</div>
+      <div className="flex items-center justify-between">
+        <span className={`text-[9px] px-2 py-0.5 rounded-full ${badgeBg} ${badgeText} tabular-nums font-medium`}>
+          {up ? "▲" : "▼"} {change}
+        </span>
+        <Sparkline variant={sparkVariant} className="w-12 h-4" />
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="components/Charts.tsx">
+"use client";
+
+/**
+ * BarChart — paired vertical bars (white + volt green) for the Home screen.
+ */
+export function BarChart() {
+  // 6 pairs of bars Mon-Sat
+  const data = [
+    { white: 38, green: 52 },
+    { white: 64, green: 78 },
+    { white: 28, green: 44 },
+    { white: 72, green: 90 },
+    { white: 46, green: 60 },
+    { white: 56, green: 70 },
+    { white: 34, green: 48 },
+  ];
+  const labels = ["M", "S", "T", "W", "T", "F", "S"];
+  const maxH = 90;
+
+  return (
+    <div className="px-7 pt-2">
+      <div className="flex items-end justify-between gap-3 h-[110px]">
+        {data.map((d, i) => (
+          <div key={i} className="flex items-end gap-1.5 flex-1 justify-center h-full">
+            <div
+              className="w-[10px] rounded-full bg-cream/85"
+              style={{ height: `${(d.white / maxH) * 100}%` }}
+            />
+            <div
+              className="w-[10px] rounded-full bg-volt"
+              style={{ height: `${(d.green / maxH) * 100}%` }}
+            />
+          </div>
+        ))}
+      </div>
+      <div className="flex justify-between mt-2 px-1">
+        {labels.map((l, i) => (
+          <span key={i} className="text-[11px] text-text-muted w-4 text-center font-medium">{l}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * LineChart — Amazon stock detail line chart with gridlines and tooltip.
+ */
+export function LineChart() {
+  // build a path that drops then recovers (matches image description)
+  // viewBox 0 0 280 130; x from 08:00 to 12:00
+  const w = 280;
+  const h = 130;
+  const padY = 8;
+  // points: x%, y (0 = top, h = bottom). Start ~30, rise to ~20, drop to ~95, recover to ~45
+  const pts = [
+    [5, 60], [15, 38], [25, 28], [35, 32], [45, 22],
+    [55, 30], [62, 70], [68, 95], [74, 80], [82, 50],
+    [90, 38], [95, 30],
+  ];
+  const path = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p[0] * w / 100} ${p[1]}`).join(" ");
+  // vertical marker near the drop (~ x=62%)
+  const markerX = pts[6][0] * w / 100;
+  const markerY = pts[6][1];
+
+  const yLabels = ["80.00", "70.00", "60.00", "50.00", "40.00"];
+  const xLabels = ["08:00", "09:00", "10:00", "11:00", "12:00"];
+
+  return (
+    <div className="px-5 pt-3">
+      <div className="rounded-[18px] bg-olive-card/80 px-3 pt-4 pb-2 relative">
+        <div className="flex">
+          {/* Y axis labels */}
+          <div className="flex flex-col justify-between h-[130px] pr-2 text-[9px] text-text-dim tabular-nums">
+            {yLabels.map((y) => <span key={y}>{y}</span>)}
+          </div>
+          {/* chart */}
+          <div className="relative flex-1">
+            <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-[130px]" preserveAspectRatio="none">
+              {/* horizontal dashed gridlines */}
+              {[20, 50, 80, 110].map((y, i) => (
+                <line key={i} x1="0" y1={y} x2={w} y2={y}
+                  stroke="#5A6450" strokeWidth="0.6" strokeDasharray="3 3" opacity="0.55" />
+              ))}
+              {/* vertical dashed marker */}
+              <line x1={markerX} y1={padY} x2={markerX} y2={h - padY}
+                stroke="#C9F53A" strokeWidth="0.8" strokeDasharray="3 3" opacity="0.7" />
+              {/* line */}
+              <path d={path} stroke="#F1F4EB" strokeWidth="1.8" fill="none"
+                strokeLinecap="round" strokeLinejoin="round" />
+              {/* marker dot */}
+              <circle cx={markerX} cy={markerY} r="2.5" fill="#C9F53A" />
+            </svg>
+
+            {/* Tooltip */}
+            <div className="absolute left-[58%] top-[8px] bg-[#4A5440]/90 backdrop-blur rounded-lg px-2 py-1 text-[10px] text-text-primary leading-tight whitespace-nowrap">
+              <div className="font-semibold tabular-nums">$86,92</div>
+              <div className="text-volt tabular-nums">+2.88 (+0.12%)</div>
+            </div>
+          </div>
+        </div>
+        {/* X axis labels */}
+        <div className="flex justify-between mt-1 pl-8 pr-1 text-[9px] text-text-dim tabular-nums">
+          {xLabels.map((x) => <span key={x}>{x}</span>)}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Sparkline — small area chart used in asset cards and portfolio cards.
+ * variant: "light" => olive-green stroke on cream bg; "dark" => white stroke on green/olive bg.
+ */
+export function Sparkline({
+  variant = "light",
+  className = "",
+}: { variant?: "light" | "dark"; className?: string }) {
+  const w = 90, h = 32;
+  const pts = variant === "light"
+    ? [[5, 24], [20, 18], [35, 22], [50, 12], [65, 16], [80, 8]]
+    : [[5, 22], [20, 14], [35, 18], [50, 10], [65, 14], [80, 6]];
+  const line = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p[0]} ${p[1]}`).join(" ");
+  const area = `${line} L ${w} ${h} L 0 ${h} Z`;
+  const stroke = variant === "light" ? "#7FA22B" : "#FFFFFF";
+  const fill = variant === "light" ? "rgba(127,162,43,0.18)" : "rgba(255,255,255,0.18)";
+
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className={className} preserveAspectRatio="none">
+      <path d={area} fill={fill} />
+      <path d={line} stroke={stroke} strokeWidth="1.6" fill="none"
+        strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+</file>
+
+<file path="components/PhoneShell.tsx">
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+/**
+ * PhoneFrame — wraps page content in a mobile-phone shell with a status bar.
+ */
+export function PhoneFrame({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="min-h-screen w-full flex items-center justify-center bg-[#0d0f0a] py-6 px-4">
+      <div className="relative w-[390px] h-[844px] bg-[#1C1A24] rounded-[55px] p-[14px] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] ring-1 ring-white/5">
+        {/* Side buttons */}
+        <div className="absolute -left-[3px] top-[120px] w-[3px] h-[32px] rounded-l bg-[#0f0d14]" />
+        <div className="absolute -left-[3px] top-[180px] w-[3px] h-[60px] rounded-l bg-[#0f0d14]" />
+        <div className="absolute -left-[3px] top-[260px] w-[3px] h-[60px] rounded-l bg-[#0f0d14]" />
+        <div className="absolute -right-[3px] top-[200px] w-[3px] h-[100px] rounded-r bg-[#0f0d14]" />
+
+        {/* Screen */}
+        <div className="relative w-full h-full rounded-[42px] overflow-hidden bg-olive-bg">
+          {/* Dynamic island */}
+          <div className="absolute top-[10px] left-1/2 -translate-x-1/2 w-[120px] h-[34px] bg-black rounded-full z-50" />
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * StatusBar — iOS-style status bar (9:41, signal/wifi/battery).
+ */
+export function StatusBar({ dark = false }: { dark?: boolean }) {
+  const color = dark ? "text-[#232B18]" : "text-text-primary";
+  return (
+    <div className={`flex items-center justify-between px-7 pt-[14px] pb-1 text-[15px] font-semibold ${color}`}>
+      <span className="tracking-tight">9:41</span>
+      <div className="flex items-center gap-[6px]">
+        {/* signal */}
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor">
+          <rect x="0" y="8" width="3" height="4" rx="1" />
+          <rect x="5" y="5" width="3" height="7" rx="1" />
+          <rect x="10" y="2" width="3" height="10" rx="1" />
+          <rect x="15" y="0" width="3" height="12" rx="1" />
+        </svg>
+        {/* wifi */}
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+          <path d="M8 2.5c2.1 0 4 .8 5.5 2.2.3.3.3.7 0 1l-.7.7c-.3.3-.7.3-1 0-1-.9-2.3-1.4-3.8-1.4s-2.8.5-3.8 1.4c-.3.3-.7.3-1 0L2.5 5.7c-.3-.3-.3-.7 0-1C4 3.3 5.9 2.5 8 2.5zm0 3c1.2 0 2.3.4 3.2 1.2.3.3.3.7 0 1l-.8.8c-.3.3-.6.3-.9 0-.4-.4-1-.6-1.5-.6s-1.1.2-1.5.6c-.3.3-.6.3-.9 0l-.8-.8c-.3-.3-.3-.7 0-1 .9-.8 2-1.2 3.2-1.2zm0 3c.5 0 1 .2 1.4.6.3.3.3.7 0 1L8.7 11.3c-.3.3-.8.3-1.1 0l-1-1.1c-.3-.3-.3-.7 0-1 .4-.4.9-.6 1.4-.6z"/>
+        </svg>
+        {/* battery */}
+        <div className="flex items-center">
+          <div className="w-[24px] h-[12px] rounded-[3px] border border-current/40 relative p-[1.5px]">
+            <div className="absolute inset-[1.5px] right-[6px] bg-current rounded-[1px]" />
+          </div>
+          <div className="w-[1.5px] h-[4px] bg-current/40 rounded-r ml-[0.5px]" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * HomeIndicator — bottom iOS home bar.
+ */
+export function HomeIndicator({ dark = false }: { dark?: boolean }) {
+  return (
+    <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-[135px] h-[5px] rounded-full bg-current"
+         style={{ color: dark ? "#232B18" : "#F1F4EB", opacity: dark ? 0.9 : 0.85 }} />
+  );
+}
+
+/**
+ * BottomNav — floating white pill nav with 5 icons.
+ * active = 0..4
+ */
+export function BottomNav({ active = 0 }: { active?: number }) {
+  const icons = [
+    // home
+    <svg key="home" width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H4a1 1 0 0 1-1-1v-9.5z" fill="currentColor"/>
+    </svg>,
+    // document/list
+    <svg key="doc" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+      <path d="M14 3v5h5M9 13h6M9 17h6"/>
+    </svg>,
+    // pie chart
+    <svg key="pie" width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <path d="M12 3a9 9 0 1 0 9 9h-9V3z" fill="currentColor"/>
+      <path d="M14 3.2v6.8h6.8A9 9 0 0 0 14 3.2z" fill="currentColor" opacity="0.5"/>
+    </svg>,
+    // columns chart
+    <svg key="cols" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+      <rect x="3" y="11" width="4" height="9" rx="1" fill="currentColor" stroke="none"/>
+      <rect x="10" y="6" width="4" height="14" rx="1" fill="currentColor" stroke="none"/>
+      <rect x="17" y="13" width="4" height="7" rx="1" fill="currentColor" stroke="none"/>
+    </svg>,
+    // settings gear
+    <svg key="gear" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </svg>,
+  ];
+
+  const links = ["/", "/stock", "/assets", "/", "/"];
+
+  return (
+    <div className="absolute bottom-[28px] left-1/2 -translate-x-1/2 z-40">
+      <div className="flex items-center gap-2 bg-cream rounded-full px-2.5 py-2.5 shadow-[0_10px_30px_-5px_rgba(0,0,0,0.4)]">
+        {icons.map((icon, i) => {
+          const isActive = i === active;
+          const cls = isActive
+            ? "w-10 h-10 rounded-full bg-olive-bg text-cream flex items-center justify-center"
+            : "w-10 h-10 flex items-center justify-center text-[#3A442F]";
+          if (i < 3) {
+            return (
+              <Link key={i} href={links[i]} className={cls}>
+                {icon}
+              </Link>
+            );
+          }
+          return (
+            <div key={i} className={cls}>{icon}</div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="download/README.md">
+Here are all the generated files.
+</file>
+
+<file path="scripts/design-analysis.json">
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Stock Investment App — 3-Screen UI Analysis\n\n**Note on precision:** I can describe the colors with high confidence based on the image, but true pixel sampling isn't possible for me — treat these as very close approximations (±5–10 per channel).\n\n---\n\n## SCREEN 1 (Left) — Home / Portfolio Dashboard\n\n### 1. Background\n- Main background: deep olive/charcoal-green, approx **#2E3626 – #333B29** (a muted dark \"military\" green)\n- Phone frame: dark purple-black, ~**#1C1A24**\n- Card backgrounds vary: light cream-white cards ~**#E8EFE3**, dark cards ~**#3A4430**\n\n### 2. Accent Fluorescent Greens\n- Neon/chartreuse accent (Withdraw button, bar chart, highlighted card): approx **#C6F32E / #BFF135 / #D0F224** (very bright yellow-green, \"volt\" color)\n- Slightly deeper lime for chart bars: **#A8D928**\n\n### 3. Text Colors\n- Primary headings (\"$18,908.00\", \"Portfolio\"): white/off-white ~**#F2F4EE**\n- Secondary text (\"Starbucks\", \"vs Last week\"): light gray-green ~**#A9B29B**\n- Dark text on light/neon cards: ~**#252B1C**\n\n### 4. Layout (top → bottom)\n1. **Status bar:** \"9:41\" (left), signal, wifi, battery icons (right)\n2. **Header row:** circular avatar (left, white ring), bell icon in white circle (right)\n3. **Balance block:** coin emoji icon + **\"$18,908.00\"** (large, bold, white), pill badge **\"● 4.78% (+0.20%) vs Last week\"** with yellow-green dot; small circular button with pulse/activity icon (right)\n4. **Bar chart:** grouped vertical bars (white + fluorescent green pairs), 7 groups\n5. **Day labels row:** M S T W T F S\n6. **Two buttons:**\n   - **\"✓ Withdraw\"** — fluorescent green pill, dark text, circled-check icon\n   - **\"↗ Deposit\"** — white pill, dark text, circled-arrow icon\n7. **Section header:** **\"Portfolio\"** (bold white) + **\"View all\"** (light, right)\n8. **2×2 card grid:**\n   - **Sbux / Starbucks** — light cream card, Starbucks logo, **\"$98,30\"**, badge **\"● 1.78% (+0.11%)\"**, mini line chart\n   - **Nike / Nike, Inc.** — dark card, Nike swoosh, **\"$103,05\"**, badge **\"● -2.90 (-2.74%)\"**\n   - **Spot / Spotify, Inc.** — dark card, Spotify logo, **\"$73,26\"**, badge **\"● -1.48 (-1.98%)\"**\n   - **Amzn / Amazon,Inc** — **fluorescent green card**, Amazon \"a\" logo, **\"$84,92\"**, badge **\"● 2.88 (+0.12%)\"**\n9. **Bottom nav bar (floating white pill):** home (active, black circle, white icon), document/list icon, pie-chart icon, chart-columns icon, gear/settings icon\n10. Home indicator bar (white)\n\n### 5. Charts\n- Vertical bar chart (paired white/green bars); mini sparkline area charts in each card (dark stroke on light cards, white/dark on green card)\n\n### 6. Icons/Visuals\n- Avatar photo, bell, activity pulse, circled check, arrow-up-right, brand logos (Starbucks siren green, Nike swoosh, Spotify, Amazon \"a\"), coin stack emoji, white home-indicator\n\n---\n\n## SCREEN 2 (Middle) — Stock Detail / Buy-Sell\n\n### 1. Background\n- Deep olive-green, approx **#2B3322 – #323A26** (slightly darker/richer than screen 1 in places)\n- Chart panel: slightly lighter olive **#3A4530**\n\n### 2. Accent Fluorescent Greens\n- **Buy Amzn button:** bright chartreuse ~**#C8F531**\n- Chart tooltip: translucent gray-green ~**#4A5440**\n- Time-pill active \"24H\": neon green ~**#D7F745** with dark text\n\n### 3. Text Colors\n- Headings (\"Amazon,Inc\", \"$84,92\"): white **#F0F3EA**\n- Subtext (\"Multinational technology\"): gray-green **#9AA48D**\n- Data rows (Previous Close, Open, Bid): muted gray-green **#8E987F**; values right-aligned white\n- Y-axis labels (80.00, 70.00…): dim olive-gray **#6E7860**\n\n### 4. Layout (top → bottom)\n1. Status bar: **\"9:41\"**, signal/wifi/battery\n2. Header row: back button (white circle, \"‹\"), bookmark icon + share/upload icon (white circles, right)\n3. Stock header: white circle with Amazon logo, **\"Amazon,Inc\"** (bold white), subtitle **\"Multinational technology\"**; right: **\"$84,92\"** (large) with **\"● +0.12%\"** badge\n4. **Line chart panel** (rounded card): Y-axis **80.00, 70.00, 60.00, 50.00, 40.00**; dashed horizontal gridlines; white line chart with drop and recovery; tooltip **\"$86,92 / +2.88 (+0.12%)\"**; vertical dashed green marker line at drop point; X-axis: **08:00, 09:00, 10:00, 11:00, 12:00**\n5. **Time-range pills row:** **\"24H\"** (active, neon green), **\"7D\"**, **\"1M\"**, **\"3M\"**, **\"1Y\"**, **\"ALL\"** (dark pills, light text)\n6. **Tab chips:** **\"Overview\"** (neon green pill, dark text), **\"Statistics\"**, **\"History Data\"** (white pills), partial white pill at right edge\n7. **Data rows (label left / value right, separated by hairlines):**\n   - **Previous Close — 17.32**\n   - **Open — 16.80**\n   - **Bid — 16.61 x 1000**\n   - (partially visible rows below, ~**\"As... 16.60\"**)\n8. **Two action buttons:**\n   - **\"Buy Amzn\"** — neon green pill, dark text\n   - **\"Sell Amzn\"** — white pill, dark text\n9. Home indicator (white)\n\n### 5. Chart\n- Line/area chart (thin white stroke, dashed gridlines), dashed neon-green vertical marker; no fill\n\n### 6. Icons\n- Amazon logo, back chevron, bookmark, share, white dot markers on chart\n\n---\n\n## SCREEN 3 (Right) — Assets / Portfolio Value\n\n### 1. Background\n- Same olive-green family, approx **#2F3825**\n- Top rounded card slightly lighter **#3C462F**; asset cards: fluorescent green and light cream\n\n### 2. Accent Fluorescent Greens\n- **APPL asset card:** bright lime **#C9F63B / #D2F63A**\n- November dropdown chip: same neon green\n- Mini area chart on green card: white stroke with lighter fill; on SBUX card: olive-green line **#7FA22B**\n\n### 3. Text Colors\n- \"$18,908.00\", \"Your Assets\": white **#F1F4EB**\n- \"Portfolio Balance\", sublabels: gray-green **#A3AD90**\n- Card body text on green/cream cards: dark olive-black **#232B18**\n\n### 4. Layout (top → bottom)\n1. Status bar: **\"9:41\"**, signal/wifi/battery\n2. Header row: back button (white circle \"‹\"), search icon + wallet/card icon (white circles)\n3. Balance block: coin icon in white circle, **\"$18,908.00\"** (bold white), **\"Portfolio Balance\"**; right: neon pill **\"November ⌄\"**\n4. **Rounded action panel (lighter olive card) with 3 actions separated by vertical dividers:**\n   - **\"⊕ Buy / Sell\"** (white circle icon)\n   - **\"↑ Transfers\"**\n   - **\"⇄ Exchange\"**\n5. **Section header:** **\"Your Assets\"** (bold white)\n6. **Asset card 1 — APPL (fluorescent green):**\n   - Apple logo in dark circle, **\"APPL\"**, **\"0.6789 shares\"**; right: **\"+4,56%\"**, **\"Per year\"**\n   - Divider row: **\"Portfolio value\"** / **\"$149.66\"**; **\"Profits\"** / **\"$66.20\"**; white mini area chart at bottom\n7. **Asset card 2 — SBUX (light cream/grey):**\n   - Starbucks logo in dark circle, **\"SBUX\"**, **\"0.4567 shares\"**; right: **\"+8.88%\"**, **\"Per year\"**\n   - **\"Portfolio value\"** / **\"$562.00\"**; **\"Profits\"** / **\"$88.80\"**; olive-green area chart\n8. **Floating bottom nav (white pill):** house, document, **pie-chart (active — dark circle, white icon)**, columns icon, gear\n9. Partially visible next card below (\"Techno…\" cut off)\n10. Home indicator (white)\n\n### 5. Chart\n- Small area sparklines inside cards (white-on-green; olive-green on cream)\n\n### 6. Icons\n- Apple logo, Starbucks siren, coin emoji, back chevron, magnifier, wallet, plus, up arrow, exchange arrows, chevron-down, nav icons\n\n---\n\n## Typography\n- **Font family:** modern geometric sans-serif (SF Pro / Inter / Poppins-like)\n- **Weights:** Heavy/Bold (600–700) for dollar amounts and section headers; Regular (400) for labels; Medium (500) for buttons\n- **Size hierarchy:** balance figures largest (~34–40pt), buttons ~15–16pt semibold, card values ~16–18pt bold, captions/badges ~10–11pt\n- Numbers use tabular/decimal-comma European format (\"$84,92\", \"$98,30\") but mixed decimal-point format in Screen 3 (\"$149.66\", \"$66.20\") — a design inconsistency\n- Badges use tiny dots + percentage in rounded pills\n\n## Overall Palette Summary\n| Role | Hex (approx) |\n|---|---|\n| Dark olive background | #2E3725 |\n| Darker olive cards | #3A442F |\n| Fluorescent volt green | #C9F53A |\n| White/cream surfaces | #EDF1E6 |\n| Primary text | #F1F4EB |\n| Muted text | #9AA48D |\n| Dark text on accents | #232B18 |\n| Frame purple-black | #1C1A24 |",
+        "reasoning_content": "Provide detailed analysis; acknowledge approximate hex values since exact sampling not possible.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796920641,
+  "id": "2026121100363732b6035717194147",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026121100363732b6035717194147",
+  "usage": {
+    "completion_tokens": 2551,
+    "completion_tokens_details": {
+      "reasoning_tokens": 15
+    },
+    "prompt_tokens": 1561,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 4112
+  }
+}
+</file>
+
+<file path="scripts/shoot.cjs">
+const puppeteer = require("puppeteer");
+const path = require("path");
+const fs = require("fs");
+
+async function shoot(url, out) {
+  const browser = await puppeteer.launch({
+    headless: "new",
+    args: ["--no-sandbox", "--disable-setuid-sandbox"],
+  });
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1280, height: 1000, deviceScaleFactor: 2 });
+  await page.goto(url, { waitUntil: "networkidle0", timeout: 30000 });
+  await new Promise((r) => setTimeout(r, 800));
+  await page.screenshot({ path: out, fullPage: false });
+  await browser.close();
+  console.log("saved", out);
+}
+
+(async () => {
+  const out = "/tmp/render";
+  fs.mkdirSync(out, { recursive: true });
+  await shoot("http://localhost:3000/", path.join(out, "home.png"));
+  await shoot("http://localhost:3000/stock", path.join(out, "stock.png"));
+  await shoot("http://localhost:3000/assets", path.join(out, "assets.png"));
+})();
+</file>
+
+<file path="AGENTS.md">
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
+</file>
+
+<file path="next-env.d.ts">
+/// <reference types="next" />
+/// <reference types="next/image-types/global" />
+import "./.next/dev/types/routes.d.ts";
+import "./.next/dev/types/root-params.d.ts";
+
+// NOTE: This file should not be edited
+// see https://nextjs.org/docs/app/api-reference/config/typescript for more information.
+</file>
+
+<file path="next.config.mjs">
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  reactStrictMode: true,
+  allowedDevOrigins: ['*'],
+};
+
+export default nextConfig;
+</file>
+
+<file path="package.json">
+{
+  "name": "stock-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000 -H 0.0.0.0",
+    "build": "next build",
+    "start": "next start -p 3000 -H 0.0.0.0"
+  },
+  "dependencies": {
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "autoprefixer": "latest",
+    "postcss": "latest",
+    "puppeteer": "^26.1.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "7.0.2"
+  }
+}
+</file>
+
+<file path="postcss.config.mjs">
+export default {
+  plugins: {
+    "@tailwindcss/postcss": {},
+  },
+};
+</file>
+
+<file path="tsconfig.json">
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": false,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": [
+        "./*"
+      ]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}
+</file>
+
+<file path=".gitignore">
+node_modules
+.next
+out
+.env*.local
+*.log
+.DS_Store
+</file>
+
+</files>
